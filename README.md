@@ -1,14 +1,17 @@
 # Laboratorio de Monte Carlo
 
-Actividad de ampliación para Matemáticas II de 2.º de Bachillerato. El simulador permite aproximar integrales de la parábola y la gaussiana, comparar muestras y contrastar los resultados con sumas de Riemann.
+¿Podemos calcular un área lanzando puntos al azar? Este laboratorio interactivo propone al alumnado de Matemáticas II de 2.º de Bachillerato estimar una integral definida contando cuántos puntos caen bajo una curva. Es la tercera actividad, de ampliación, de una propuesta didáctica sobre la integral definida.
 
-## Uso local
+## Dos curvas para investigar
 
-Abre index.html en un navegador con lab.js en la misma carpeta. Funciona sin conexión.
+La exploración comienza con la parábola $f(x)=x^2$ en $[0,1]$. El simulador distribuye puntos uniformemente en el cuadrado unidad y distingue los que quedan bajo la curva. Antes de revelar la estimación, cada grupo puede observar el recuento y discutir cómo utilizarlo para aproximar el área. El valor exacto, $1/3$, permite comprobar el error de cada ensayo.
 
-## Publicación en GitHub Pages
+El segundo reto es la gaussiana $g(x)=e^{-x^2}$ en $[-1,1]$. Su primitiva carece de expresión elemental, pero el área puede estimarse con el mismo procedimiento. Aquí entran en juego dos factores distintos. El rectángulo de muestreo tiene área 2, por lo que hay que multiplicar por dos la proporción de aciertos para estimar el área total. Después, la simetría de la curva permite dividir esa área entre dos para estimar la correspondiente a $[0,1]$.
 
-1. Sube los archivos descomprimidos a la raíz del repositorio y guarda los cambios en la rama main.
-2. En Settings → Pages, elige Deploy from a branch.
-3. Selecciona main y / (root) y pulsa Save.
-4. Cuando termine la publicación, abre Visit site para obtener el enlace de la actividad.
+## Qué se puede explorar en la web
+
+- **Simulador.** Permite elegir la curva y el intervalo, generar muestras de 100, 1.000 o 10.000 puntos y revelar la estimación después de formular una conjetura.
+- **Cuaderno de experimentos.** Para la parábola, genera tres muestras independientes por tamaño, calcula el error absoluto medio y muestra la suma de Riemann por extremos derechos. Para la gaussiana, compara la mitad de la estimación total con otra obtenida al muestrear directamente en $[0,1]$.
+- **Puesta en común.** Propone justificar el papel del muestreo uniforme, explicar por qué Riemann y Monte Carlo aproximan la misma integral y aplicar el razonamiento a un rectángulo de otra área.
+
+Una pregunta para abrir el debate en clase: **¿puede una muestra de 100 puntos dar una estimación más próxima al valor exacto que una de 1.000?** Las simulaciones se pueden repetir para buscar ejemplos y distinguir la variabilidad de un ensayo de la tendencia que se observa al aumentar el tamaño de la muestra.
